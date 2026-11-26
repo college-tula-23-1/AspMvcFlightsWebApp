@@ -6,38 +6,78 @@
 @model IndexViewModel
 
 <div>
+    <form method="get" class="form-control mb-4">
+        <div class="input-group">
+            <input hidden="hidden" name="property" value="@Model.SortViewModel.CurrentState" />
+
+            <label class="form-control">Airline</label>
+            <select class="form-control" name="airline" asp-items="@Model.FilterViewModel?.Airlines"></select>
+
+            <label class="form-control">Airport</label>
+            <select class="form-control" name="airport" asp-items="@Model.FilterViewModel?.Airports"></select>
+
+            <button type="submit" class="btn btn-primary btn-sm">Filter View</button>
+        </div>
+    </form>
 
     <table class="table table-striped">
         <thead>
             <tr>
                 <th>Flight Title</th>
                 <th>
-                    <a asp-action="Index"
-                       asp-route-current="@Model.SortViewModel.CurrentState"
+                    @* <a asp-action="Index"
                        asp-route-property="@Model.SortViewModel.AirlineState">
                         Airline
-                    </a>
+                    </a> *@
+
+                    <sort action="Index"
+                          current="@Model.SortViewModel.CurrentState"
+                          property="@Model.SortViewModel.AirlineState"
+                          airline="@Model.FilterViewModel.SelectedAirline"
+                          airport="@Model.FilterViewModel.SelectedAirport">
+                        Airline
+                      </sort>
                 </th>
                 <th>
-                    <a asp-action="Index"
-                       asp-route-current="@Model.SortViewModel.CurrentState"
-                       asp-route-property="@Model.SortViewModel.DepartureState">
+                    @* <a asp-action="Index"
+                       asp-route-property="@Model.SortViewModel.DepartureState"
+                       asp-route-airline="@Model.FilterViewModel?.SelectedAirline"
+                       asp-route-airport="@Model.FilterViewModel?.SelectedAirport">
                         Departure
-                    </a>
+                    </a> *@
+                    <sort action="Index"
+                          current="@Model.SortViewModel.CurrentState"
+                          property="@Model.SortViewModel.DepartureState"
+                          airline="@Model.FilterViewModel.SelectedAirline"
+                          airport="@Model.FilterViewModel.SelectedAirport">
+                        Departure
+                    </sort>
                 </th>
                 <th>
-                    <a asp-action="Index"
-                       asp-route-current="@Model.SortViewModel.CurrentState"
+                    @* <a asp-action="Index"
                        asp-route-property="@Model.SortViewModel.ArrivalState">
                         Arrival
-                    </a>
+                    </a> *@
+                    <sort action="Index"
+                          current="@Model.SortViewModel.CurrentState"
+                          property="@Model.SortViewModel.ArrivalState"
+                          airline="@Model.FilterViewModel.SelectedAirline"
+                          airport="@Model.FilterViewModel.SelectedAirport">
+                        Arrival
+                    </sort>
                 </th>
                 <th>
-                    <a asp-action="Index"
-                       asp-route-current="@Model.SortViewModel.CurrentState"
-                       asp-route-property="@Model.SortViewModel.AirlineState">
+                    @* <a asp-action="Index"
+                       asp-route-property="@Model.SortViewModel.DateState">
                         Date
-                    </a>
+                    </a> *@
+                    <sort action="Index"
+                          current="@Model.SortViewModel.CurrentState"
+                          property="@Model.SortViewModel.DateState"
+                          airline="@Model.FilterViewModel.SelectedAirline"
+                          airport="@Model.FilterViewModel.SelectedAirport">
+                        Date
+                    </sort>
                 </th>
                 <th>Time</th>
             </tr>
@@ -48,7 +88,7 @@
                 <tr>
                     <td>@f.Title</td>
                     <td>
-                        <img src="~/images/@f.Airline?.Logo" height="50" />"
+                        <img src="~/images/@f.Airline?.Logo" height="50" />
                         @f.Airline.Title
                     </td>
                     <td>
@@ -67,5 +107,14 @@
             }
         </tbody>
     </table>
+
+    <page-link action="Index"
+                view-model="@Model.PageViewModel!"
+                current="@Model.SortViewModel.CurrentState"
+                airline="@Model.FilterViewModel.SelectedAirline"
+                airport="@Model.FilterViewModel.SelectedAirport">
+
+    </page-link>
+    
 </div>
 

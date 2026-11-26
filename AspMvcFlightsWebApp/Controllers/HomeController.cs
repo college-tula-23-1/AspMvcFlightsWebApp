@@ -10,7 +10,7 @@ namespace AspMvcFlightsWebApp.Controllers
     public class HomeController : Controller
     {
         FlightsDbContext context = new();
-        public async Task<IActionResult> Index(SortState current, SortState property)
+        public async Task<IActionResult> Index(int page = 1, int pageSize = 3, int airline = 0, int airport = 0, SortState property = SortState.AirlineAsc)
         {
             ViewData["Title"] = "Flights Shedule";
             
@@ -22,6 +22,12 @@ namespace AspMvcFlightsWebApp.Controllers
                                     .ThenInclude(d => d.City)
                                  .OrderBy(f => f.Airline.Title)
                                  .ToListAsync();
+            if(airline != 0)
+                flights = flights.Where(f => f.AirlineId == airline).ToList();
+
+            if (airport != 0)
+                flights = flights.Where(f => f.DepartureId == airport
+                                            || f.ArrivalId == airport).ToList();
 
             flights = property switch
             {
@@ -35,10 +41,18 @@ namespace AspMvcFlightsWebApp.Controllers
                 _ => flights.OrderBy(f => f.Airline.Title).ToList(),
             };
 
+            int flightsCount = flights.Count();
+
+            flights = flights.Skip((page - 1) * pageSize)
+                             .Take(pageSize).ToList();
+
             IndexViewModel indexViewModel = new()
             {
                 Flights = flights,
-                SortViewModel = new SortViewModel(property)
+                SortViewModel = new SortViewModel(property),
+                FilterViewModel = new(context.Airlines.ToList(), airline,
+                                      context.Airports.ToList(), airport),
+                PageViewModel = new(page, pageSize, flightsCount)
             };
                                  
             return View(indexViewModel);
