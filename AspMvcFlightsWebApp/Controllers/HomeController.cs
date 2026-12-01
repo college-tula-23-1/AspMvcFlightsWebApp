@@ -5,8 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AspMvcFlightsWebApp.Controllers
 {
-    
-
     public class HomeController : Controller
     {
         FlightsDbContext context = new();

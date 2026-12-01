@@ -115,6 +115,20 @@
                 airport="@Model.FilterViewModel.SelectedAirport">
 
     </page-link>
+
+    <form method="get" class="input-group">
+        <input hidden="hidden" name="current" value="@Model.SortViewModel.CurrentState" />
+        <input hidden="hidden" name="airline" value="@Model.FilterViewModel.SelectedAirline" />
+        <input hidden="hidden" name="airport" value="@Model.FilterViewModel.SelectedAirport" />
+
+        <label class="form-control">Count of flights at page</label>
+        <input value="@Model.PageViewModel.PageSize"
+               name="pageSize" 
+               type="number"
+               min="1"
+               class="form-control" />
+        <button type="submit" class="btn btn-sm btn-primary">Select</button>
+    </form>
     
 </div>
 

@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="AspMvcFlightsWebApp/AspMvcFlightsWebApp.csproj" />
+  <Project Path="WebApplication1/WebApplication1.csproj" Id="104854d0-1084-4c86-95fd-89da548355dc" />
 </Solution>
