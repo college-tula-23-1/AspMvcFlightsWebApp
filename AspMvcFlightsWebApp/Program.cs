@@ -6,16 +6,17 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
 builder.Services.AddDbContext<FlightsIdentityDbContext>(options =>
     options.UseSqlServer(connectionString));
-//builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<FlightsUser>(options => options.SignIn.RequireConfirmedAccount = true)
+
+builder.Services
+    .AddDefaultIdentity<FlightsUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<FlightsIdentityDbContext>();
 
-
-
 builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
@@ -36,5 +37,8 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}");
+
+app.MapRazorPages();
+   
 
 app.Run();

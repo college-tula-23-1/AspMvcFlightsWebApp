@@ -1,8 +1,10 @@
 ﻿using AspMvcFlightsWebApp.Areas.Dashboard.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AspMvcFlightsWebApp.Areas.Dashboard.Controllers
 {
+    [Authorize]
     [Area("Dashboard")]
     public class AdminController : Controller
     {
